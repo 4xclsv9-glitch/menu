@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VICE | Premium Modern Entremets</title>
+    <style>
+        :root {
+            --bg-color: #1A1A1A; /* Official Black */
+            --accent-crimson: #8B0000; /* Official Deep Crimson */
+            --accent-gold: #C9A84C; /* Official Gold */
+            --panel-bg: #2F2F2F; /* Official Charcoal */
+            --text-main: #F5F0EB; /* Official Off-White */
+            --text-muted: #a0a0a0;
+            --border-color: #3f3f3f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding-bottom: 60px;
+        }
+
+        .delivery-banner {
+            background-color: var(--accent-gold);
+            color: #000000;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-placeholder {
+            width: 100px;
+            height: 100px;
+            background-color: #000;
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        header p {
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            margin-top: 8px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .manifesto-card {
+            background: var(--panel-bg);
+            border-left: 4px solid var(--accent-crimson);
+            border-radius: 0 12px 12px 0;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .manifesto-card h3 {
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .manifesto-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .product-card {
+            background: #222222;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .product-title {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .product-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .menu-list {
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-item {
+            background: var(--panel-bg);
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        .menu-item strong {
+            color: var(--accent-gold);
+        }
+
+        .pricing-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-box {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+            background: var(--bg-color);
+        }
+
+        .option-box:hover {
+            border-color: var(--accent-crimson);
+        }
+
+        .option-box.selected {
+            border-color: var(--accent-gold);
+            background: rgba(201, 168, 76, 0.05);
+        }
+
+        .option-title {
+            font-weight: bold;
+            font-size: 1.05rem;
+            display: block;
+        }
+
+        .option-subtext {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: block;
+        }
+
+        .price-current {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .price-original {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .promo-tag {
+            background: var(--accent-crimson);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+
+        /* Interactive Address Form Field */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--accent-gold);
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .summary-panel {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .cta-button {
+            display: block;
+            background-color: #25d366;
+            color: #ffffff;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: background-color 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #20ba5a;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="delivery-banner">
+        🚨 SAME-DAY BATCH DELIVERIES | FLAT S$4.99 COURIER ISW
+    </div>
+
+    <header>
+        <div class="logo-placeholder">V</div>
+        <h1>THE VICE</h1>
+        <p>Forbidden by their standards. Crowned by our own.</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="manifesto-card">
+            <h3>Indulgence without Apology</h3>
+            <p>We build every confection from scratch using unrefined components. No industrial fillers, no ready-made mixes, no compromises. Decadent on the outside, honest on the inside.</p>
+        </div>
+
+        <div class="product-card">
+            <h2 class="product-title">Micro-Batch Luxury Tubs</h2>
+            <p class="product-description">Handcrafted architecture of flavor. Select your allocation layer model below:</p>
+
+            <div class="menu-list">
+                <div class="menu-item"><span><strong>LUST:</strong> Rose Noir (Berry Compote + Rosewater)</span></div>
+                <div class="menu-item"><span><strong>PRIDE:</strong> Sovereign Mocha (Espresso Soak)</span></div>
+                <div class="menu-item"><span><strong>SLOTH:</strong> Twilight Sky (Red Date-Mango)</span></div>
+            </div>
+
+            <div class="pricing-options">
+                <div class="option-box" onclick="selectTier(this, 1, 18.90)">
+                    <div class="option-label">
+                        <span class="option-title">1 Signature Luxury Tub</span>
+                        <span class="option-subtext">Base Price S$21.00 • Standard Allocation</span>
+                    </div>
+                    <div class="option-price">
+                        <span class="price-original">S$21.00</span>
+                        <span class="price-current">S$18.90</span>
+                        <span class="promo-tag">10% OFF</span>
+                    </div>
+                </div>
+
+                <div class="option-box selected" onclick="selectTier(this, 3, 17.00)">
+                    <div class="option-label">
+                        <span class="option-title">3-Tub Indulgence Combo</span>
